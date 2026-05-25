@@ -30,17 +30,33 @@
 - Node.js 18+
 - npm 或 yarn
 
-### 开发模式
+### 安装依赖
+
+由于 Electron 二进制文件下载需要网络加速，建议使用中国镜像：
 
 ```bash
-# 安装依赖
-npm install
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install
+```
 
-# 启动 Vite 开发服务器
+### 开发模式
+
+**方式一：手动启动（推荐）**
+
+需要两个终端：
+
+```bash
+# 终端1 - 启动 Vite 开发服务器
 npm run dev
 
-# 编译 Electron 主进程并启动应用
-npm start
+# 终端2 - 编译 Electron 主进程并启动应用
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm start
+```
+
+**方式二：一键启动（需先确保依赖已安装）**
+
+```bash
+# 同时启动 Vite 和 Electron
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm run electron:dev
 ```
 
 ### 打包发布
